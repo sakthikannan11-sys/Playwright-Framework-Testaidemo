@@ -2,7 +2,6 @@ import { headphones, quoteCart, shippingAddress, successCard } from '../../suppo
 import { test } from '../fixtures/pages';
 import { signInAsStandardShopper } from '../support/session';
 
-
 test.describe('order history', () => {
   test('lists a placed order and opens its details', async ({
     loginPage,
