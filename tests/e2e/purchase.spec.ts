@@ -1,5 +1,6 @@
-import { headphones, promoCode, quoteCart, shippingAddress, standardUser, successCard } from '../../support/shop';
+import { headphones, promoCode, quoteCart, shippingAddress, successCard } from '../../support/shop';
 import { expect, test } from '../fixtures/pages';
+import { signInAsStandardShopper } from '../support/session';
 
 test.describe('purchase', () => {
   test('standard shopper can buy headphones from login through order confirmation', async ({
@@ -12,9 +13,7 @@ test.describe('purchase', () => {
     const quote = quoteCart(headphones.priceCents * headphones.quantity, promoCode);
 
     await test.step('Log in', async () => {
-      await loginPage.open();
-      await loginPage.signIn(standardUser.username, standardUser.password);
-      await catalogPage.expectSignedInAs(standardUser.username);
+      await signInAsStandardShopper(loginPage, catalogPage);
     });
 
     await test.step('Find the product in the catalog', async () => {
