@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { formatInrFromCents, type Product } from '../support/shop';
+import { formatInrFromPaise, type Product } from '../support/shop';
 import { BasePage } from './base.page';
 
 export class CatalogPage extends BasePage {
@@ -24,7 +24,7 @@ export class CatalogPage extends BasePage {
     await expect(this.byTestId('filters-pending')).toHaveText('Filters settled');
     await expect(this.byTestId(`product-card-${product.slug}`)).toBeVisible();
     await expect(this.byTestId(`product-price-${product.slug}`)).toHaveText(
-      formatInrFromCents(product.priceCents),
+      formatInrFromPaise(product.pricePaise),
     );
   }
 

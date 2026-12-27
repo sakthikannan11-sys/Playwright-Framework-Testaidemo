@@ -10,7 +10,7 @@ test.describe('purchase', () => {
     cartPage,
     checkoutPage,
   }) => {
-    const quote = quoteCart(headphones.priceCents * headphones.quantity, promoCode);
+    const quote = quoteCart(headphones.pricePaise * headphones.quantity, promoCode);
 
     await test.step('Log in', async () => {
       await signInAsStandardShopper(loginPage, catalogPage);

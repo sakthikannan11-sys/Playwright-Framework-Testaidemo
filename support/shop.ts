@@ -1,9 +1,9 @@
 /**
  * Published sandbox data from https://testaidemo.vercel.app/guide
  * and the storefront pricing rules:
- * SAVE10 is 10% off the subtotal (rounded to the nearest cent),
+ * SAVE10 is 10% off the subtotal (rounded to the nearest paisa),
  * shipping is free at ₹75.00 and ₹5.99 below that,
- * tax is 8% of subtotal − discount + shipping, rounded to the nearest cent.
+ * tax is 8% of subtotal − discount + shipping, rounded to the nearest paisa.
  */
 
 export const standardUser = {
@@ -19,11 +19,13 @@ export const lockedOutUser = {
 
 export const promoCode = 'SAVE10';
 
+export const expiredPromoCode = 'EXPIRED';
+
 export const headphones = {
   slug: 'wireless-headphones',
   name: 'Aura Wireless Headphones',
   sku: 'TA-1001',
-  priceCents: 19_999,
+  pricePaise: 19_999,
   quantity: 1,
 } as const;
 
@@ -50,12 +52,17 @@ export const successCard = {
   cvv: '123',
 } as const;
 
-export type Card = typeof successCard;
+export const declinedCard = {
+  ...successCard,
+  number: '4000000000000002',
+} as const;
+
+export type Card = typeof successCard | typeof declinedCard;
 
 const SAVE10_RATE = 0.1;
 const TAX_RATE = 0.08;
-const FREE_SHIPPING_FROM_CENTS = 7_500;
-const STANDARD_SHIPPING_CENTS = 599;
+const FREE_SHIPPING_FROM_PAISE = 7_500;
+const STANDARD_SHIPPING_PAISE = 599;
 
 export type MoneyQuote = {
   subtotal: string;
@@ -65,26 +72,30 @@ export type MoneyQuote = {
   total: string;
 };
 
-export function formatInrFromCents(cents: number): string {
-  const negative = cents < 0;
-  const absolute = Math.abs(cents);
-  const rupees = Math.floor(absolute / 100);
+/**
+ * Formats an amount in paise (100 paise = ₹1) the way the storefront does:
+ * rupees use Indian digit grouping, so ₹1,199.94 and ₹1,00,000.00.
+ */
+export function formatInrFromPaise(amountPaise: number): string {
+  const negative = amountPaise < 0;
+  const absolute = Math.abs(amountPaise);
+  const rupees = Math.floor(absolute / 100).toLocaleString('en-IN');
   const paise = String(absolute % 100).padStart(2, '0');
   return `${negative ? '-' : ''}₹${rupees}.${paise}`;
 }
 
-export function quoteCart(subtotalCents: number, promo?: typeof promoCode): MoneyQuote {
-  const discountCents = promo === promoCode ? Math.round(subtotalCents * SAVE10_RATE) : 0;
-  const shippingCents =
-    subtotalCents === 0 || subtotalCents >= FREE_SHIPPING_FROM_CENTS ? 0 : STANDARD_SHIPPING_CENTS;
-  const taxableCents = subtotalCents - discountCents + shippingCents;
-  const taxCents = Math.round(taxableCents * TAX_RATE);
+export function quoteCart(subtotalPaise: number, promo?: typeof promoCode): MoneyQuote {
+  const discountPaise = promo === promoCode ? Math.round(subtotalPaise * SAVE10_RATE) : 0;
+  const shippingPaise =
+    subtotalPaise === 0 || subtotalPaise >= FREE_SHIPPING_FROM_PAISE ? 0 : STANDARD_SHIPPING_PAISE;
+  const taxablePaise = subtotalPaise - discountPaise + shippingPaise;
+  const taxPaise = Math.round(taxablePaise * TAX_RATE);
 
   return {
-    subtotal: formatInrFromCents(subtotalCents),
-    discount: formatInrFromCents(discountCents),
-    shipping: formatInrFromCents(shippingCents),
-    tax: formatInrFromCents(taxCents),
-    total: formatInrFromCents(taxableCents + taxCents),
+    subtotal: formatInrFromPaise(subtotalPaise),
+    discount: formatInrFromPaise(discountPaise),
+    shipping: formatInrFromPaise(shippingPaise),
+    tax: formatInrFromPaise(taxPaise),
+    total: formatInrFromPaise(taxablePaise + taxPaise),
   };
 }

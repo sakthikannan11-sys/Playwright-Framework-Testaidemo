@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { formatInrFromCents, type Product } from '../support/shop';
+import { formatInrFromPaise, type Product } from '../support/shop';
 import { BasePage } from './base.page';
 
 export class WishlistPage extends BasePage {
@@ -13,7 +13,7 @@ export class WishlistPage extends BasePage {
     const item = this.byTestId(`wishlist-item-${product.slug}`);
     await expect(item).toBeVisible();
     await expect(item).toContainText(product.name);
-    await expect(item).toContainText(formatInrFromCents(product.priceCents));
+    await expect(item).toContainText(formatInrFromPaise(product.pricePaise));
     await expect(this.byTestId('wishlist-count')).toHaveText('1');
   }
 }

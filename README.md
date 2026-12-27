@@ -33,6 +33,7 @@ npm run report          # open the HTML report
 | `tests/e2e/add-to-cart.spec.ts` | Add a catalog product and check the cart |
 | `tests/e2e/add-to-wishlist.spec.ts` | Save a catalog product and check the wishlist |
 | `tests/e2e/locked-out-login.spec.ts` | `locked_out_user` is rejected with an error banner and stays signed out |
+| `tests/e2e/cart-and-checkout-rules.spec.ts` | Expired promo code, quantity change, item removal, required shipping fields, and the declined card |
 
 The shopper is `standard_user` / `secret_sauce`. The purchase test buys **Aura Wireless Headphones**, applies `SAVE10`, and pays with card `4242424242424242`, expiry `12/30`, CVV `123`.
 
@@ -40,9 +41,9 @@ Shipping address used at checkout: Ada Lovelace, ada@example.com, 5551234567, 12
 
 Pricing checked in the purchase test:
 
-- `SAVE10` takes 10% off the subtotal, rounded to the nearest cent
+- `SAVE10` takes 10% off the subtotal, rounded to the nearest paisa
 - Shipping is free at ₹75.00, otherwise ₹5.99
-- Tax is 8% of subtotal − discount + shipping, rounded to the nearest cent
+- Tax is 8% of subtotal − discount + shipping, rounded to the nearest paisa
 
 ## Layout
 

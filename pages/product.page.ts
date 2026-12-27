@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { formatInrFromCents, type Product } from '../support/shop';
+import { formatInrFromPaise, type Product } from '../support/shop';
 import { BasePage } from './base.page';
 
 export class ProductPage extends BasePage {
@@ -7,7 +7,7 @@ export class ProductPage extends BasePage {
     await expect(this.page).toHaveURL(new RegExp(`/products/${product.slug}$`));
     await expect(this.byTestId('product-detail-title')).toHaveText(product.name);
     await expect(this.byTestId('product-detail-sku')).toHaveText(product.sku);
-    await expect(this.byTestId('product-detail-price')).toHaveText(formatInrFromCents(product.priceCents));
+    await expect(this.byTestId('product-detail-price')).toHaveText(formatInrFromPaise(product.pricePaise));
     await expect(this.byTestId(`add-to-cart-btn-${product.slug}`)).toBeEnabled();
   }
 
