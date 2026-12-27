@@ -3,6 +3,7 @@ import { CartPage } from '../../pages/cart.page';
 import { CatalogPage } from '../../pages/catalog.page';
 import { CheckoutPage } from '../../pages/checkout.page';
 import { LoginPage } from '../../pages/login.page';
+import { OrdersPage } from '../../pages/orders.page';
 import { ProductPage } from '../../pages/product.page';
 import { WishlistPage } from '../../pages/wishlist.page';
 
@@ -13,6 +14,7 @@ type ShopFixtures = {
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
   wishlistPage: WishlistPage;
+  ordersPage: OrdersPage;
 };
 
 export const test = base.extend<ShopFixtures>({
@@ -33,6 +35,9 @@ export const test = base.extend<ShopFixtures>({
   },
   wishlistPage: async ({ page }, use) => {
     await use(new WishlistPage(page));
+  },
+  ordersPage: async ({ page }, use) => {
+    await use(new OrdersPage(page));
   },
 });
 

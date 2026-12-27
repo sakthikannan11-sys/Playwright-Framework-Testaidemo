@@ -102,6 +102,11 @@ export class CheckoutPage extends BasePage {
     return (await this.byTestId('order-id').innerText()).trim();
   }
 
+  /** Follows "View orders" from the order confirmation to the order history. */
+  async viewOrders(): Promise<void> {
+    await this.byTestId('confirmation-orders-link').click();
+  }
+
   private async continueToNextStep(): Promise<void> {
     await this.byTestId('checkout-continue').click();
   }

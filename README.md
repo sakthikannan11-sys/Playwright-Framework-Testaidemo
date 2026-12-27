@@ -37,6 +37,7 @@ Playwright strips the types when it runs the tests and doesn't check them, so ru
 | `tests/e2e/add-to-wishlist.spec.ts` | Save a catalog product and check the wishlist |
 | `tests/e2e/locked-out-login.spec.ts` | `locked_out_user` is rejected with an error banner and stays signed out |
 | `tests/e2e/cart-and-checkout-rules.spec.ts` | Expired promo code, quantity change, item removal, required shipping fields, and the declined card |
+| `tests/e2e/order-history.spec.ts` | A placed order is the only one in the order history, and its detail page shows the status, item, and total |
 | `tests/e2e/shipping.spec.ts` | ₹5.99 shipping on a cart under ₹75.00, and free shipping when SAVE10 takes a ₹78.00 cart below ₹75.00 |
 
 The shopper is `standard_user` / `secret_sauce`. The purchase test buys **Aura Wireless Headphones**, applies `SAVE10`, and pays with card `4242424242424242`, expiry `12/30`, CVV `123`.
@@ -63,6 +64,7 @@ PlaywrightTestaidemo/
 │   ├── product.page.ts             Product details and add to cart
 │   ├── cart.page.ts                Cart drawer and page, promo codes, quantity, removal, totals
 │   ├── checkout.page.ts            Shipping form, field errors, payment, order confirmation
+│   ├── orders.page.ts              Order history list and order detail page
 │   └── wishlist.page.ts            Open the wishlist and check a saved product
 ├── support/
 │   └── shop.ts                     Test data (shopper, products, address, cards) and price calculation
@@ -72,6 +74,7 @@ PlaywrightTestaidemo/
 │   │   ├── add-to-wishlist.spec.ts
 │   │   ├── cart-and-checkout-rules.spec.ts
 │   │   ├── locked-out-login.spec.ts
+│   │   ├── order-history.spec.ts
 │   │   ├── purchase.spec.ts
 │   │   ├── search.spec.ts
 │   │   └── shipping.spec.ts
