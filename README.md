@@ -49,15 +49,45 @@ Pricing rules the cart, checkout, and shipping tests check:
 - Shipping is free when the subtotal before any discount is ₹75.00 or more, otherwise ₹5.99
 - Tax is 8% of subtotal − discount + shipping, rounded to the nearest paisa
 
-## Layout
+## Project structure
 
 ```text
-pages/            Page objects. Locators use the storefront data-testid contract.
-support/shop.ts   Shopper, product, address, card, and price calculation.
-tests/e2e/        Specs.
-tests/fixtures/   Playwright fixtures that build the page objects.
-tests/support/    Shared sign-in helper.
+PlaywrightTestaidemo/
+├── .github/
+│   └── workflows/
+│       └── playwright.yml          CI: type-check, run the suite, upload the HTML report
+├── pages/                          Page objects; locators use the storefront data-testid contract
+│   ├── base.page.ts                Shared base class: app-ready wait and getByTestId helper
+│   ├── login.page.ts               Open /login, sign in, and check a rejected login
+│   ├── catalog.page.ts             Signed-in check, search, results count, open a product
+│   ├── product.page.ts             Product details and add to cart
+│   ├── cart.page.ts                Cart drawer and page, promo codes, quantity, removal, totals
+│   ├── checkout.page.ts            Shipping form, field errors, payment, order confirmation
+│   └── wishlist.page.ts            Open the wishlist and check a saved product
+├── support/
+│   └── shop.ts                     Test data (shopper, products, address, cards) and price calculation
+├── tests/
+│   ├── e2e/                        Specs, one per feature (see Tests above)
+│   │   ├── add-to-cart.spec.ts
+│   │   ├── add-to-wishlist.spec.ts
+│   │   ├── cart-and-checkout-rules.spec.ts
+│   │   ├── locked-out-login.spec.ts
+│   │   ├── purchase.spec.ts
+│   │   ├── search.spec.ts
+│   │   └── shipping.spec.ts
+│   ├── fixtures/
+│   │   └── pages.ts                Extends Playwright's test with a fixture for each page object
+│   └── support/
+│       └── session.ts              Signs in as standard_user and checks the catalog loads
+├── playwright.config.ts            Base URL, timeouts, retries, reporter, and browser projects
+├── tsconfig.json                   Strict TypeScript settings for npm run typecheck
+├── package.json                    npm scripts and dev dependencies
+└── package-lock.json
 ```
+
+Specs import `test` from `tests/fixtures/pages.ts` instead of `@playwright/test`, so each test can ask for page objects such as `loginPage` or `cartPage` by name.
+
+Running the tests writes `playwright-report/` and `test-results/` (traces, screenshots, and videos of failures). Both are git-ignored.
 
 Tests wait until `document.body.dataset.appReady === "true"` before reading the cart or the signed-in persona.
 
