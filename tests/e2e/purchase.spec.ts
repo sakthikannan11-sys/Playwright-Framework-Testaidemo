@@ -36,7 +36,7 @@ test.describe('purchase', () => {
     await test.step('Check out', async () => {
       await checkoutPage.shipTo(shippingAddress);
       await checkoutPage.payWith(successCard);
-      await checkoutPage.expectReview(headphones, shippingAddress, successCard, quote);
+      await checkoutPage.expectReview(headphones, shippingAddress, successCard, quote, promoCode);
     });
 
     await test.step('Confirm the order', async () => {

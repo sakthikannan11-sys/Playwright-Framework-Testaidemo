@@ -2,9 +2,38 @@
  * Published sandbox data from https://testaidemo.vercel.app/guide
  * and the storefront pricing rules:
  * SAVE10 is 10% off the subtotal (rounded to the nearest paisa),
- * shipping is free at ₹75.00 and ₹5.99 below that,
+ * shipping is free when the subtotal before any discount is ₹75.00 or more and ₹5.99 below that,
  * tax is 8% of subtotal − discount + shipping, rounded to the nearest paisa.
  */
+
+export type Product = {
+  readonly slug: string;
+  readonly name: string;
+  readonly sku: string;
+  readonly pricePaise: number;
+  /** How many the test puts in the cart. */
+  readonly quantity: number;
+};
+
+export type ShippingAddress = {
+  readonly fullName: string;
+  readonly email: string;
+  readonly phone: string;
+  readonly line1: string;
+  readonly line2: string;
+  readonly city: string;
+  readonly region: string;
+  readonly postalCode: string;
+  /** The value of the country option, such as `US`. */
+  readonly country: string;
+};
+
+export type Card = {
+  readonly name: string;
+  readonly number: string;
+  readonly expiry: string;
+  readonly cvv: string;
+};
 
 export const standardUser = {
   username: 'standard_user',
@@ -21,17 +50,33 @@ export const promoCode = 'SAVE10';
 
 export const expiredPromoCode = 'EXPIRED';
 
-export const headphones = {
+export const headphones: Product = {
   slug: 'wireless-headphones',
   name: 'Aura Wireless Headphones',
   sku: 'TA-1001',
   pricePaise: 19_999,
   quantity: 1,
-} as const;
+};
 
-export type Product = typeof headphones;
+/** ₹39.99, below the ₹75.00 free-shipping threshold. */
+export const wirelessMouse: Product = {
+  slug: 'wireless-mouse',
+  name: 'Drift Wireless Mouse',
+  sku: 'TA-1007',
+  pricePaise: 3_999,
+  quantity: 1,
+};
 
-export const shippingAddress = {
+/** ₹78.00, just above the free-shipping threshold, and ₹70.20 after SAVE10. */
+export const linenThrow: Product = {
+  slug: 'linen-throw',
+  name: 'Harbor Linen Throw',
+  sku: 'TA-1018',
+  pricePaise: 7_800,
+  quantity: 1,
+};
+
+export const shippingAddress: ShippingAddress = {
   fullName: 'Ada Lovelace',
   email: 'ada@example.com',
   phone: '5551234567',
@@ -41,23 +86,19 @@ export const shippingAddress = {
   region: 'CA',
   postalCode: '94105',
   country: 'US',
-} as const;
+};
 
-export type ShippingAddress = typeof shippingAddress;
-
-export const successCard = {
+export const successCard: Card = {
   name: 'Ada Lovelace',
   number: '4242424242424242',
   expiry: '12/30',
   cvv: '123',
-} as const;
+};
 
-export const declinedCard = {
+export const declinedCard: Card = {
   ...successCard,
   number: '4000000000000002',
-} as const;
-
-export type Card = typeof successCard | typeof declinedCard;
+};
 
 const SAVE10_RATE = 0.1;
 const TAX_RATE = 0.08;

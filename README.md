@@ -22,7 +22,10 @@ npm test                 # Chromium, Firefox, and WebKit
 npm run test:chromium   # Chromium only
 npm run test:headed     # Chromium with the browser visible
 npm run report          # open the HTML report
+npm run typecheck       # check the TypeScript without running tests
 ```
+
+Playwright strips the types when it runs the tests and doesn't check them, so run `npm run typecheck` too.
 
 ## Tests
 
@@ -34,15 +37,16 @@ npm run report          # open the HTML report
 | `tests/e2e/add-to-wishlist.spec.ts` | Save a catalog product and check the wishlist |
 | `tests/e2e/locked-out-login.spec.ts` | `locked_out_user` is rejected with an error banner and stays signed out |
 | `tests/e2e/cart-and-checkout-rules.spec.ts` | Expired promo code, quantity change, item removal, required shipping fields, and the declined card |
+| `tests/e2e/shipping.spec.ts` | ₹5.99 shipping on a cart under ₹75.00, and free shipping when SAVE10 takes a ₹78.00 cart below ₹75.00 |
 
 The shopper is `standard_user` / `secret_sauce`. The purchase test buys **Aura Wireless Headphones**, applies `SAVE10`, and pays with card `4242424242424242`, expiry `12/30`, CVV `123`.
 
 Shipping address used at checkout: Ada Lovelace, ada@example.com, 5551234567, 123 Market Street, Suite 4, San Francisco, CA 94105, US.
 
-Pricing checked in the purchase test:
+Pricing rules the cart, checkout, and shipping tests check:
 
 - `SAVE10` takes 10% off the subtotal, rounded to the nearest paisa
-- Shipping is free at ₹75.00, otherwise ₹5.99
+- Shipping is free when the subtotal before any discount is ₹75.00 or more, otherwise ₹5.99
 - Tax is 8% of subtotal − discount + shipping, rounded to the nearest paisa
 
 ## Layout
@@ -59,4 +63,4 @@ Tests wait until `document.body.dataset.appReady === "true"` before reading the 
 
 ## CI
 
-`.github/workflows/playwright.yml` runs the suite on pushes and pull requests to `main` or `master`, then uploads the HTML report as an artifact.
+`.github/workflows/playwright.yml` type-checks the project and runs the suite on pushes and pull requests to `main` or `master`, then uploads the HTML report as an artifact.

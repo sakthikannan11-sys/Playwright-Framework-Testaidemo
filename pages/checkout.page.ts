@@ -63,7 +63,14 @@ export class CheckoutPage extends BasePage {
     await expect(this.byTestId('place-order-btn')).toHaveCount(0);
   }
 
-  async expectReview(product: Product, address: ShippingAddress, card: Card, quote: MoneyQuote): Promise<void> {
+  /** Pass the promo code that was applied in the cart, or leave it out when none was. */
+  async expectReview(
+    product: Product,
+    address: ShippingAddress,
+    card: Card,
+    quote: MoneyQuote,
+    promo?: string,
+  ): Promise<void> {
     await expect(this.byTestId('review-full-name')).toHaveText(address.fullName);
     await expect(this.byTestId('review-address')).toContainText(address.line1);
     await expect(this.byTestId('review-address')).toContainText(address.city);
@@ -71,7 +78,7 @@ export class CheckoutPage extends BasePage {
     await expect(this.byTestId('review-address')).toContainText(address.postalCode);
     await expect(this.byTestId('review-address')).toContainText(address.country);
     await expect(this.byTestId('review-card')).toHaveText(`Card ending ${card.number.slice(-4)}`);
-    await expect(this.byTestId('review-promo')).toContainText('SAVE10');
+    await expect(this.byTestId('review-promo')).toHaveText(`Promo: ${promo ?? 'none'}`);
     await expect(this.byTestId(`review-item-${product.slug}`)).toContainText(product.name);
     await expect(this.byTestId(`review-item-${product.slug}`)).toContainText(String(product.quantity));
     await expect(this.byTestId('summary-subtotal')).toHaveText(quote.subtotal);
