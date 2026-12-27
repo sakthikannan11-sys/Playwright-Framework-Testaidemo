@@ -11,6 +11,12 @@ export const standardUser = {
   password: 'secret_sauce',
 } as const;
 
+export const lockedOutUser = {
+  username: 'locked_out_user',
+  password: 'secret_sauce',
+  error: 'Sorry, this user has been locked out.',
+} as const;
+
 export const promoCode = 'SAVE10';
 
 export const headphones = {

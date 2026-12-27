@@ -32,6 +32,7 @@ npm run report          # open the HTML report
 | `tests/e2e/search.spec.ts` | Search by product name, and the empty-catalog state |
 | `tests/e2e/add-to-cart.spec.ts` | Add a catalog product and check the cart |
 | `tests/e2e/add-to-wishlist.spec.ts` | Save a catalog product and check the wishlist |
+| `tests/e2e/locked-out-login.spec.ts` | `locked_out_user` is rejected with an error banner and stays signed out |
 
 The shopper is `standard_user` / `secret_sauce`. The purchase test buys **Aura Wireless Headphones**, applies `SAVE10`, and pays with card `4242424242424242`, expiry `12/30`, CVV `123`.
 
