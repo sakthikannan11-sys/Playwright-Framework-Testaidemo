@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /**
  * Shared page behavior. The storefront asks tests to wait until
@@ -13,5 +13,12 @@ export abstract class BasePage {
 
   protected byTestId(testId: string): Locator {
     return this.page.getByTestId(testId);
+  }
+
+  /** The header a signed-out visitor sees: the guest persona, and "Log in" in place of "Log out". */
+  protected async expectSignedOutHeader(): Promise<void> {
+    await expect(this.byTestId('persona-badge')).toHaveText('Persona · guest');
+    await expect(this.byTestId('nav-login')).toBeVisible();
+    await expect(this.byTestId('nav-logout')).toHaveCount(0);
   }
 }

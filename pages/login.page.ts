@@ -23,8 +23,14 @@ export class LoginPage extends BasePage {
     await expect(this.byTestId('login-error-banner')).toHaveText(message);
     await expect(this.page).toHaveURL(/\/login\/?$/);
     await this.waitUntilReady();
-    await expect(this.byTestId('persona-badge')).toHaveText('Persona · guest');
-    await expect(this.byTestId('nav-login')).toBeVisible();
-    await expect(this.byTestId('nav-logout')).toHaveCount(0);
+    await this.expectSignedOutHeader();
+  }
+
+  /** A guest who opens a members-only page lands here, with that page's path in `next`. */
+  async expectSignInRequired(path: string): Promise<void> {
+    await expect(this.page).toHaveURL((url) => url.pathname === '/login' && url.searchParams.get('next') === path);
+    await expect(this.byTestId('login-redirect-note')).toHaveText('Sign in to continue.');
+    await this.waitUntilReady();
+    await this.expectSignedOutHeader();
   }
 }

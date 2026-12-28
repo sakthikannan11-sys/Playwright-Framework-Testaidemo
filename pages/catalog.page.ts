@@ -10,6 +10,17 @@ export class CatalogPage extends BasePage {
     await expect(this.byTestId('nav-logout')).toBeVisible();
   }
 
+  async logOut(): Promise<void> {
+    await this.byTestId('nav-logout').click();
+  }
+
+  /** Logging out from the catalog leaves the visitor on the catalog as a guest. */
+  async expectSignedOut(): Promise<void> {
+    await expect(this.page).toHaveURL(/\/catalog\/?$/);
+    await expect(this.page.getByRole('heading', { name: 'Product catalog' })).toBeVisible();
+    await this.expectSignedOutHeader();
+  }
+
   async search(query: string): Promise<void> {
     await this.byTestId('search-input').fill(query);
   }

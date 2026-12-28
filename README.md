@@ -36,6 +36,7 @@ Playwright strips the types when it runs the tests and doesn't check them, so ru
 | `tests/e2e/add-to-cart.spec.ts` | Add a catalog product and check the cart |
 | `tests/e2e/add-to-wishlist.spec.ts` | Save a catalog product and check the wishlist |
 | `tests/e2e/locked-out-login.spec.ts` | `locked_out_user` is rejected with an error banner and stays signed out |
+| `tests/e2e/logout.spec.ts` | Log out leaves a guest on the catalog, Orders sends the guest to log in, and logging in again opens the empty order history |
 | `tests/e2e/cart-and-checkout-rules.spec.ts` | Expired promo code, quantity change, item removal, required shipping fields, and the declined card |
 | `tests/e2e/order-history.spec.ts` | A placed order is the only one in the order history, and its detail page shows the status, item, and total |
 | `tests/e2e/shipping.spec.ts` | ₹5.99 shipping on a cart under ₹75.00, and free shipping when SAVE10 takes a ₹78.00 cart below ₹75.00 |
@@ -58,13 +59,13 @@ PlaywrightTestaidemo/
 │   └── workflows/
 │       └── playwright.yml          CI: type-check, run the suite, upload the HTML report
 ├── pages/                          Page objects; locators use the storefront data-testid contract
-│   ├── base.page.ts                Shared base class: app-ready wait and getByTestId helper
-│   ├── login.page.ts               Open /login, sign in, and check a rejected login
-│   ├── catalog.page.ts             Signed-in check, search, results count, open a product
+│   ├── base.page.ts                Shared base class: app-ready wait, getByTestId helper, signed-out header check
+│   ├── login.page.ts               Open /login, sign in, check a rejected login and the sign-in redirect
+│   ├── catalog.page.ts             Signed-in and signed-out checks, log out, search, results count, open a product
 │   ├── product.page.ts             Product details and add to cart
 │   ├── cart.page.ts                Cart drawer and page, promo codes, quantity, removal, totals
 │   ├── checkout.page.ts            Shipping form, field errors, payment, order confirmation
-│   ├── orders.page.ts              Order history list and order detail page
+│   ├── orders.page.ts              Order history list, its empty state, and order detail page
 │   └── wishlist.page.ts            Open the wishlist and check a saved product
 ├── support/
 │   └── shop.ts                     Test data (shopper, products, address, cards) and price calculation
@@ -74,6 +75,7 @@ PlaywrightTestaidemo/
 │   │   ├── add-to-wishlist.spec.ts
 │   │   ├── cart-and-checkout-rules.spec.ts
 │   │   ├── locked-out-login.spec.ts
+│   │   ├── logout.spec.ts
 │   │   ├── order-history.spec.ts
 │   │   ├── purchase.spec.ts
 │   │   ├── search.spec.ts

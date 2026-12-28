@@ -4,10 +4,19 @@ import { BasePage } from './base.page';
 
 /** The order history at /orders and the order detail page at /orders/{orderId}. */
 export class OrdersPage extends BasePage {
+  /** Clicks "Orders" in the header. A guest is sent to log in first. */
+  async openFromHeader(): Promise<void> {
+    await this.byTestId('nav-orders').click();
+  }
+
+  async expectNoOrders(): Promise<void> {
+    await this.expectOrderHistory();
+    await expect(this.byTestId('orders-empty')).toContainText('No orders yet for this persona.');
+    await expect(this.byTestId('orders-list')).toHaveCount(0);
+  }
+
   async expectOnlyOrder(orderId: string, total: string): Promise<void> {
-    await this.page.waitForURL('**/orders');
-    await this.waitUntilReady();
-    await expect(this.page.getByRole('heading', { name: 'Orders', exact: true })).toBeVisible();
+    await this.expectOrderHistory();
     await expect(this.byTestId('orders-empty')).toHaveCount(0);
     await expect(this.byTestId('orders-list').locator('[data-testid^="order-row-"]')).toHaveCount(1);
     await expect(this.byTestId(`order-link-${orderId}`)).toHaveText(orderId);
@@ -34,5 +43,11 @@ export class OrdersPage extends BasePage {
 
   async backToAllOrders(): Promise<void> {
     await this.byTestId('order-back').click();
+  }
+
+  private async expectOrderHistory(): Promise<void> {
+    await this.page.waitForURL('**/orders');
+    await this.waitUntilReady();
+    await expect(this.page.getByRole('heading', { name: 'Orders', exact: true })).toBeVisible();
   }
 }
