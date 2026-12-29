@@ -1,6 +1,6 @@
 # PlaywrightTestaidemo
 
-End-to-end tests for the [TestAIdemo](https://testaidemo.vercel.app/) storefront. The suite uses Playwright, TypeScript, and a page object model.
+Enterprise-grade End-to-end tests for the [TestAIdemo](https://testaidemo.vercel.app/) storefront. The suite uses Playwright, TypeScript, and a page object model.
 
 The storefront is a public testing sandbox. Credentials, the promo code, and the success card below are the published test data from the [test guide](https://testaidemo.vercel.app/guide).
 
