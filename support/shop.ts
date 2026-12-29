@@ -46,6 +46,12 @@ export const lockedOutUser = {
   error: 'Sorry, this user has been locked out.',
 } as const;
 
+/** Sees an Admin link in the header that opens the inventory. */
+export const adminUser = {
+  username: 'admin_user',
+  password: 'secret_sauce',
+} as const;
+
 export const promoCode = 'SAVE10';
 
 export const expiredPromoCode = 'EXPIRED';
