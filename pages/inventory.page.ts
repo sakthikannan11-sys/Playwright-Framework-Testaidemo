@@ -7,11 +7,21 @@ import { BasePage } from './base.page';
  * Flags are saved in the browser. Stock changes are saved on the server and every visitor sees them.
  */
 export class InventoryPage extends BasePage {
+  /** Goes straight to /admin/inventory. A guest is sent to log in, and a shopper to the catalog. */
+  async open(): Promise<void> {
+    await this.page.goto('/admin/inventory');
+  }
+
   /** Clicks "Admin" in the header. Only admin_user sees the link. */
   async openFromHeader(): Promise<void> {
     await this.byTestId('nav-admin').click();
     await this.page.waitForURL('**/admin/inventory');
     await this.expectInventory();
+  }
+
+  /** Check this after the header shows who is signed in, or the link may not have rendered yet. */
+  async expectAdminLinkHidden(): Promise<void> {
+    await expect(this.byTestId('nav-admin')).toHaveCount(0);
   }
 
   async reload(): Promise<void> {

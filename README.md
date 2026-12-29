@@ -41,6 +41,8 @@ Playwright strips the types when it runs the tests and doesn't check them, so ru
 | `tests/e2e/order-history.spec.ts` | A placed order is the only one in the order history, and its detail page shows the status, item, and total |
 | `tests/e2e/shipping.spec.ts` | ₹5.99 shipping on a cart under ₹75.00, and free shipping when SAVE10 takes a ₹78.00 cart below ₹75.00 |
 | `tests/e2e/admin-inventory.spec.ts` | `admin_user` opens the inventory from the Admin link, flags a product, sees the flag survive a reload, and clears it |
+| `tests/e2e/catalog-filters.spec.ts` | Books category filter, price sort, an inclusive ₹39 maximum price, and Clear filters resetting the catalog |
+| `tests/e2e/admin-access.spec.ts` | A guest who opens the admin inventory is sent to log in, and `standard_user` gets no Admin link and is sent back to the catalog |
 
 The shopper is `standard_user` / `secret_sauce`. The purchase test buys **Aura Wireless Headphones**, applies `SAVE10`, and pays with card `4242424242424242`, expiry `12/30`, CVV `123`.
 
@@ -62,21 +64,23 @@ PlaywrightTestaidemo/
 ├── pages/                          Page objects; locators use the storefront data-testid contract
 │   ├── base.page.ts                Shared base class: app-ready wait, getByTestId helper, signed-out header check
 │   ├── login.page.ts               Open /login, sign in, check a rejected login and the sign-in redirect
-│   ├── catalog.page.ts             Signed-in and signed-out checks, log out, search, results count, open a product
+│   ├── catalog.page.ts             Signed-in and signed-out checks, log out, search, filters, sort, results, open a product
 │   ├── product.page.ts             Product details and add to cart
 │   ├── cart.page.ts                Cart drawer and page, promo codes, quantity, removal, totals
 │   ├── checkout.page.ts            Shipping form, field errors, payment, order confirmation
 │   ├── orders.page.ts              Order history list, its empty state, and order detail page
-│   ├── inventory.page.ts           Admin inventory: search, select, flag, and clear flags
+│   ├── inventory.page.ts           Admin link and inventory: open, search, select, flag, and clear flags
 │   └── wishlist.page.ts            Open the wishlist and check a saved product
 ├── support/
 │   └── shop.ts                     Test data (shopper, products, address, cards) and price calculation
 ├── tests/
 │   ├── e2e/                        Specs, one per feature (see Tests above)
 │   │   ├── add-to-cart.spec.ts
-│   │   ├── admin-inventory.spec.ts
 │   │   ├── add-to-wishlist.spec.ts
+│   │   ├── admin-access.spec.ts
+│   │   ├── admin-inventory.spec.ts
 │   │   ├── cart-and-checkout-rules.spec.ts
+│   │   ├── catalog-filters.spec.ts
 │   │   ├── locked-out-login.spec.ts
 │   │   ├── logout.spec.ts
 │   │   ├── order-history.spec.ts

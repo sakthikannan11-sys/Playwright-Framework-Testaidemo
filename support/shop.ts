@@ -82,6 +82,49 @@ export const linenThrow: Product = {
   quantity: 1,
 };
 
+export const testingJavascript: Product = {
+  slug: 'testing-javascript',
+  name: 'Testing JavaScript Applications',
+  sku: 'TA-1013',
+  pricePaise: 4_400,
+  quantity: 1,
+};
+
+export const playwrightInPractice: Product = {
+  slug: 'playwright-in-practice',
+  name: 'Playwright in Practice',
+  sku: 'TA-1014',
+  pricePaise: 3_900,
+  quantity: 1,
+};
+
+export const designSystemsHandbook: Product = {
+  slug: 'design-systems-handbook',
+  name: 'Design Systems Handbook',
+  sku: 'TA-1015',
+  pricePaise: 3_600,
+  quantity: 1,
+};
+
+export const apiTestingPatterns: Product = {
+  slug: 'api-testing-patterns',
+  name: 'API Testing Patterns',
+  sku: 'TA-1016',
+  pricePaise: 4_200,
+  quantity: 1,
+};
+
+/** Every product in the Books category, in the catalog's featured order. */
+export const books: readonly Product[] = [
+  testingJavascript,
+  playwrightInPractice,
+  designSystemsHandbook,
+  apiTestingPatterns,
+];
+
+/** How many products the catalog lists with no filters. */
+export const catalogSize = 20;
+
 export const shippingAddress: ShippingAddress = {
   fullName: 'Ada Lovelace',
   email: 'ada@example.com',
